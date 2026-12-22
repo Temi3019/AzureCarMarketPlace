@@ -1,5 +1,5 @@
 
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 
@@ -13,11 +13,7 @@ cars = [
 
 @app.route("/")
 def home():
-    return """
-    <h1>Welcome to Azure Car Marketplace</h1>
-    <p>Find your next dream car with us.</p>
-    <a href="/cars">View Available Cars</a>
-    """
+    return render_template("index.html")
 
 @app.route("/cars")
 def show_cars():
